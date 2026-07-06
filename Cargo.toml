@@ -1,0 +1,25 @@
+[package]
+name = "sql-eval-component"
+version = "0.1.0"
+edition = "2021"
+description = "Embedded expression evaluator for DuckDB via ducklink WASM component"
+license = "MIT"
+repository = "https://github.com/alitrack/sql-eval"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = "0.41"
+wit-bindgen-rt = "0.41"
+evalexpr = "11"
+
+datalink-extcore = { path = "../../datalink/crates/datalink-extcore" }
+
+[package.metadata.component]
+package = "duckdb:extension"
+
+[package.metadata.component.target]
+path = "./wit"
+world = "duckdb:extension/duckdb-extension"
